@@ -832,9 +832,9 @@ class Name:
             labels = self.labels
         i = 0
         for label in labels:
-            n = Name(labels[i:])
-            i += 1
             if compress is not None:
+                n = Name(labels[i:])
+                i += 1
                 pos = compress.get(n)
             else:
                 pos = None
@@ -922,7 +922,7 @@ class Name:
         :rtype: :py:class:`dns.name.Name`
         """
 
-        if self.is_subdomain(origin):
+        if self.is_subdomain(origin) and origin != empty:
             return Name(self[: -len(origin)])
         else:
             return self
